@@ -1,0 +1,20 @@
+services:
+  english-estudy:
+    build: .
+    container_name: english-estudy
+    restart: unless-stopped
+    environment:
+      - PORT=443
+      - HTTP_PORT=80
+    expose:
+      - "80"
+      - "443"
+    volumes:
+      - ./progress.json:/app/progress.json
+      - ./ssl:/app/ssl
+    networks:
+      - rede-proxy
+
+networks:
+  rede-proxy:
+    external: true

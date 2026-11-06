@@ -1,0 +1,54 @@
+*	name	German Mastery A1 -> B1 (Sprech-Trainer)
+*	voice-1	pt-BR
+*	voice-2	de-DE
+Text 1	Text 2	Category 1	Category 2
+Olá! Prazer em te conhecer. Eu sou o Davi.	Hallo! Schön, dich kennenzulernen. Ich bin Davi. [Rá-lo! Chên, dirr ké-nen-tsu-lér-nen. Ixr bin Davi.]	Nível A1	Apresentação & Sobrevivência
+Eu sou do Brasil e moro em São Paulo.	Ich komme aus Brasilien und wohne in São Paulo. [Ixr kó-me áus Bra-zi-li-en unt vô-ne in São Paulo.]	Nível A1	Apresentação & Sobrevivência
+Como vai você hoje? / Tudo bem?	Wie geht es dir heute? [Vi guêt és dir rôite?]	Nível A1	Apresentação & Sobrevivência
+Estou muito bem, obrigado! E você?	Mir geht es sehr gut, danke! Und dir? [Mir guêt és zêr gut, dán-ke! Unt dir?]	Nível A1	Apresentação & Sobrevivência
+Eu tenho vinte e cinco anos.	Ich bin fünfundzwanzig Jahre alt. [Ixr bin fúnf-unt-tsván-tsicr Iá-re alt.]	Nível A1	Apresentação & Sobrevivência
+Eu falo português e um pouco de alemão.	Ich spreche Portugiesisch und ein bisschen Deutsch. [Ixr chpré-rrê Por-tu-gui-zich unt ain bís-rren Dóitch.]	Nível A1	Apresentação & Sobrevivência
+Como se diz isso em alemão?	Wie heißt das auf Deutsch? [Vi ráist das áuf Dóitch?]	Nível A1	Apresentação & Sobrevivência
+Com licença, você pode me ajudar, por favor?	Entschuldigung, können Sie mir bitte helfen? [Ent-chúl-di-gung, kén-nen zi mir bí-te rél-fen?]	Nível A1	Apresentação & Sobrevivência
+Desculpe, sou iniciante. Pode falar mais devagar, por favor?	Entschuldigung, ich bin Anfänger. Können Sie bitte langsamer sprechen? [Ent-chúl-di-gung, ixr bin An-fên-guer. Kén-nen zi bí-te lán-gza-mer chpré-rren?]	Nível A1	Apresentação & Sobrevivência
+Você pode repetir isso, por favor? O que significa isso?	Können Sie das bitte wiederholen? Was bedeutet das? [Kén-nen zi das bí-te vi-der-rô-len? Vas be-dói-tet das?]	Nível A1	Apresentação & Sobrevivência
+Eu gostaria de um café com leite, por favor.	Ich möchte bitte einen Kaffee mit Milch. [Ixr mérr-te bí-te ái-nen Ka-fê mit Míl-rri.]	Nível A1	Restaurante & Compras
+A conta, por favor. Posso pagar com cartão?	Die Rechnung, bitte. Kann ich mit Karte zahlen? [Di Récr-nung, bí-te. Kan ixr mit Kár-te tsá-len?]	Nível A1	Restaurante & Compras
+Quanto custa isto?	Wie viel kostet das? [Vi fil kós-tet das?]	Nível A1	Restaurante & Compras
+Onde fica o banheiro, por favor?	Wo ist die Toilette, bitte? [Vo ist di Toa-lé-te, bí-te?]	Nível A1	Locomoção & Cidade
+Eu preciso trabalhar e estudar hoje.	Ich muss heute arbeiten und lernen. [Ixr mus rôite ár-bai-ten unt lér-nen.]	Nível A1	Rotina & Dia a Dia
+Eu não gosto de acordar cedo.	Ich stehe nicht gern früh auf. [Ixr chtê-e nírrt guérn fry áuf.]	Nível A1	Rotina & Dia a Dia
+No meu tempo livre, eu gosto de ouvir música.	In meiner Freizeit höre ich gern Musik. [In mái-ner Frái-tsait ré-re ixr guérn Mu-zík.]	Nível A1	Rotina & Dia a Dia
+Eu tenho que ir agora. Até logo!	Ich muss jetzt gehen. Bis bald! [Ixr mus iétst guê-en. Bis balt!]	Nível A1	Apresentação & Sobrevivência
+O que você quer fazer hoje?	Was möchtest du heute machen? [Vas mérr-test du rôite má-rren?]	Nível A1	Apresentação & Sobrevivência
+Sim, com muito prazer! Muito obrigado pela ajuda.	Ja, sehr gerne! Vielen Dank für die Hilfe. [Ia, zêr guér-ne! Fî-len Dank fyr di Ríl-fe.]	Nível A1	Apresentação & Sobrevivência
+De segunda a sexta, eu começo a trabalhar às oito horas.	Von Montag bis Freitag fange ich um acht Uhr an zu arbeiten. [Fon Món-tak bis Frái-tak fán-gue ixr um arrt Ur an tsu ár-bai-ten.]	Nível A2	Rotina & Trabalho
+O que você costuma fazer nos finais de semana?	Was machst du normalerweise am Wochenende? [Vas marrst du nor-má-ler-vai-ze am Vórren-en-de?]	Nível A2	Rotina & Trabalho
+Ontem eu trabalhei até tarde.	Gestern habe ich bis spät gearbeitet. [Gués-tern rá-be ixr bis chpêt gue-ár-bai-tet.]	Nível A2	Passado & Histórias
+Eu já morei em Berlim por um ano.	Ich habe schon ein Jahr in Berlin gewohnt. [Ixr rá-be chon ain Iar in Ber-lín gue-vônt.]	Nível A2	Passado & Histórias
+O que você fez no último fim de semana?	Was hast du letztes Wochenende gemacht? [Vas rast du léts-tes Vórren-en-de gue-marrt?]	Nível A2	Passado & Histórias
+Eu gostaria de comprar uma passagem de trem para Munique.	Ich möchte eine Fahrkarte nach München kaufen. [Ixr mérrte ái-ne Far-kár-te nar Mún-rren káu-fen.]	Nível A2	Locomoção & Viagem
+Você sabe onde fica a estação central?	Wissen Sie, wo der Hauptbahnhof ist? [Vís-sen zi, vo der Ráupt-ban-rôf ist?]	Nível A2	Locomoção & Viagem
+Desculpe pelo atraso, o trem estava atrasado.	Entschuldigung für die Verspätung, der Zug hatte Verspätung. [Ent-chúl-di-gung fyr di Fer-chpê-tung, der Tsuk rá-te Fer-chpê-tung.]	Nível A2	Locomoção & Viagem
+Eu não posso falar agora, estou no trânsito.	Ich kann jetzt nicht sprechen, ich bin im Stau. [Ixr kan iétst nírrt chpré-rren, ixr bin im Chtáu.]	Nível A2	Comunicação & Cotidiano
+O tempo está muito agradável hoje, não é?	Das Wetter ist heute sehr schön, nicht wahr? [Das Vé-ter ist rôite zêr chên, nírrt var?]	Nível A2	Comunicação & Cotidiano
+Eu faço compras no supermercado todo sábado.	Ich kaufe jeden Samstag im Supermarkt ein. [Ixr káu-fe iê-den Zams-tak im Zu-per-markt ain.]	Nível A2	Rotina & Dia a Dia
+Você tem tempo livre amanhã à noite?	Hast du morgen Abend Zeit? [Rast du mór-guen Á-bent Tsait?]	Nível A2	Social & Compromissos
+Nós podemos nos encontrar às sete horas na frente do cinema.	Wir können uns um sieben Uhr vor dem Kino treffen. [Vir kén-nen uns um zî-ben Ur for dem Kî-no trê-fen.]	Nível A2	Social & Compromissos
+Eu acho este casaco muito bonito, mas é um pouco caro.	Ich finde diese Jacke sehr schön, aber sie ist etwas teuer. [Ixr fín-de dî-ze Iá-ke zêr chên, á-ber zi ist ét-vas tói-er.]	Nível A2	Opiniões & Preferências
+Eu não estou me sentindo bem hoje, tenho dor de cabeça.	Ich fühle mich heute nicht gut, ich habe Kopfschmerzen. [Ixr fý-le mirr rôite nírrt gut, ixr rá-be Kópf-chmer-tsen.]	Nível A2	Saúde & Emergências
+Na minha opinião, aprender idiomas abre muitas portas.	Meiner Meinung nach öffnet Sprachenlernen viele Türen. [Mái-ner Mái-nung nar éf-net Chprá-rren-lér-nen fî-le Tý-ren.]	Nível B1	Opiniões & Argumentação
+Embora seja difícil, eu pratico alemão todos os dias.	Obwohl es schwierig ist, übe ich jeden Tag Deutsch. [Op-vôl és chví-rirr ist, ý-be ixr iê-den Tak Dóitch.]	Nível B1	Opiniões & Argumentação
+Estou aprendendo alemão porque quero melhores oportunidades de trabalho.	Ich lerne Deutsch, weil ich bessere Berufschancen möchte. [Ixr lér-ne Dóitch, vail ixr bé-se-re Be-rúfs-chan-sen mérrte.]	Nível B1	Trabalho & Motivação
+Se eu tivesse mais tempo, eu viajaria para a Alemanha.	Wenn ich mehr Zeit hätte, würde ich nach Deutschland reisen. [Ven ixr mêr Tsait ré-te, vúr-de ixr nar Dóit-chlant rái-zen.]	Nível B1	Hipóteses & Condicional (Konjunktiv II)
+Você poderia me explicar isso de forma mais detalhada?	Könnten Sie mir das bitte etwas genauer erklären? [Kén-ten zi mir das bí-te ét-vas gue-náu-er er-klê-ren?]	Nível B1	Comunicação Polida & Pedidos Formais
+Eu concordo totalmente com você nesse ponto.	Ich stimme dir in diesem Punkt vollkommen zu. [Ixr chtí-me dir in dî-zem Punkt fol-kó-men tsu.]	Nível B1	Opiniões & Argumentação
+Por um lado é interessante, mas por outro lado é bastante caro.	Einerseits ist es interessant, aber andererseits ist es ziemlich teuer. [Ái-ner-zaits ist és in-te-re-sant, á-ber án-de-rer-zaits ist és tsîm-licr tói-er.]	Nível B1	Opiniões & Argumentação
+Eu já me acostumei com a rotina de estudos diária.	Ich habe mich an die tägliche Lernroutine gewöhnt. [Ixr rá-be mirr an di têk-li-rrê Lérn-ru-tî-ne gue-vênt.]	Nível B1	Rotina & Autonomia
+Ficaria muito grato se você pudesse me confirmar por e-mail.	Ich wäre Ihnen sehr dankbar, wenn Sie mir das per E-Mail bestätigen könnten. [Ixr vê-re I-nen zêr dánk-bar, ven zi mir das per I-mêil be-chtê-ti-guen kén-ten.]	Nível B1	Trabalho & E-mails
+Eu pretendo fazer a prova oficial de alemão no próximo semestre.	Ich habe vor, die offizielle Deutschprüfung im nächsten Semester abzulegen. [Ixr rá-be for, di o-fi-tsi-é-le Dóitch-prý-fung im nêrrs-ten Ze-més-ter áp-tsu-lê-guen.]	Nível B1	Metas & Futuro
+Eu consigo entender quase tudo, mas ainda tenho um pouco de vergonha de falar.	Ich kann fast alles verstehen, aber ich habe noch etwas Angst zu sprechen. [Ixr kan fast á-les fer-chtê-en, á-ber ixr rá-be norr ét-vas Angst tsu chpré-rren.]	Nível B1	Conversação Natural
+Infelizmente eu perdi a conexão do trem e tive que esperar uma hora.	Leider habe ich den Anschlusszug verpasst und musste eine Stunde warten. [Lái-der rá-be ixr den Án-chlus-tsuk fer-pást unt mús-te ái-ne Chtún-de vár-ten.]	Nível B1	Locomoção & Imprevistos
+O maior benefício de morar fora é conhecer culturas diferentes.	Der größte Vorteil daran ist, verschiedene Kulturen kennenzulernen. [Der grés-te Fór-tail da-rán ist, fer-chî-de-ne Kul-tú-ren ké-nen-tsu-lér-nen.]	Nível B1	Opiniões & Argumentação
+Podemos marcar uma reunião para a próxima terça-feira às dez horas?	Können wir einen Termin für nächsten Dienstag um zehn Uhr vereinbaren? [Kén-nen vir ái-nen Ter-mîn fyr nêrrs-ten Dîns-tak um tsên Ur fer-áin-ba-ren?]	Nível B1	Trabalho & Reuniões
+Com paciência e prática constante, passo a passo alcançamos a fluência.	Mit Geduld und ständiger Übung erreicht man Schritt für Schritt die Sprachkompetenz. [Mit Gue-dúlt unt chtên-di-guer Ý-bung er-ráirrt man Chrit fyr Chrit di Chprárr-kom-pe-tents.]	Nível B1	Metas & Fluência
