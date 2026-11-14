@@ -1734,6 +1734,28 @@ code {
   text-decoration: underline wavy rgba(220, 38, 38, 0.5);
 }
 
+.model-pronunciation-guide {
+  font-size: 0.82rem;
+  color: var(--teal);
+  background: var(--teal-soft);
+  border: 1px solid var(--teal-border);
+  border-radius: 8px;
+  padding: 0.42rem 0.68rem;
+  line-height: 1.45;
+}
+
+.model-pronunciation-guide span {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 600;
+}
+
+.speech-score-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
 .model-pt-translation {
   font-size: 0.8rem;
   color: var(--text-muted);

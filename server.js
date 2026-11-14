@@ -8,9 +8,6 @@ import { fileURLToPath } from 'url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const PORT = Number(process.env.PORT) || 443;
-const HTTP_PORT = process.env.HTTP_PORT !== undefined ? Number(process.env.HTTP_PORT) : 80;
-const HOST = '0.0.0.0';
 const ROOT_DIR = __dirname;
 const DIST_DIR = path.join(ROOT_DIR, 'dist');
 const SSL_DIR = path.join(ROOT_DIR, 'ssl');
@@ -18,6 +15,14 @@ const SSL_KEY_FILE = process.env.SSL_KEY_FILE || path.join(SSL_DIR, 'key.pem');
 const SSL_CERT_FILE = process.env.SSL_CERT_FILE || path.join(SSL_DIR, 'cert.pem');
 const PROGRESS_FILE = path.join(ROOT_DIR, 'progress.json');
 const CSV_FILE = path.join(ROOT_DIR, 'anki-chunks-a1-b1.csv');
+
+const DISABLE_SSL = process.env.DISABLE_SSL === 'true' || process.env.USE_SSL === 'false';
+const HAS_SSL = fs.existsSync(SSL_KEY_FILE) && fs.existsSync(SSL_CERT_FILE);
+const USE_SSL = !DISABLE_SSL && HAS_SSL;
+
+const PORT = Number(process.env.PORT) || (USE_SSL ? 443 : 3030);
+const HTTP_PORT = process.env.HTTP_PORT !== undefined ? Number(process.env.HTTP_PORT) : (USE_SSL ? 80 : 0);
+const HOST = '0.0.0.0';
 
 const WEEKS = [
   {
@@ -392,7 +397,7 @@ function handleRequest(req, res) {
   });
 }
 
-if (fs.existsSync(SSL_KEY_FILE) && fs.existsSync(SSL_CERT_FILE)) {
+if (USE_SSL) {
   const sslOptions = {
     key: fs.readFileSync(SSL_KEY_FILE),
     cert: fs.readFileSync(SSL_CERT_FILE)

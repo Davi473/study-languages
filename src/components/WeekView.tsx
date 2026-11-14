@@ -373,9 +373,9 @@ export const WeekView: React.FC<WeekViewProps> = ({
       {(activeTab === 'all' || activeTab === 'challenges') && (
         <section className="section-card">
           <div className="section-header">
-            <h2>3. Desafios Diários de Gravação (20 min/dia — Sem Ler!)</h2>
+            <h2>3. Desafios Diários de Fala (3 Níveis: 🌱 Iniciante → 🚀 Prático → 🏆 Completo)</h2>
             <p className="text-muted">
-              Grave um áudio de <strong>3 a 5 minutos</strong> para cada dia (usando o gravador integrado abaixo ou no seu celular), ouça depois, anote onde travou, regrave mais fluido e marque como concluído:
+              Comece falando a <strong>🌱 Frase Curta Iniciante</strong> (com pronúncia guiada!) para destravar sem medo. Quando acertar, suba para o nível <strong>🚀 Prático</strong> ou <strong>🏆 Completo</strong> no seu próprio ritmo:
             </p>
           </div>
 

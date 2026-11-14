@@ -5,7 +5,10 @@
   "description": "Plataforma Interativa Plano Intensivo de Inglês A1 -> B1 (React + Vite + TypeScript)",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "concurrently -k -n \"BACKEND,FRONTEND\" -c \"cyan,magenta\" \"npm run server:dev\" \"npm run client:dev\"",
+    "client:dev": "vite",
+    "server:dev": "DISABLE_SSL=true PORT=3030 node server.js",
+    "server": "node server.js",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "start": "node server.js"
@@ -19,6 +22,7 @@
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
     "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^10.0.7",
     "typescript": "~5.6.2",
     "vite": "^6.0.1"
   }

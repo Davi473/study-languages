@@ -285,7 +285,7 @@ export const VoiceRecorder: React.FC<VoiceRecorderProps> = ({
   onMarkCompleted
 }) => {
   const lang = useLang();
-  const [showModelStudio, setShowModelStudio] = useState(false);
+  const [showModelStudio, setShowModelStudio] = useState(true);
   const [selectedModelIdx, setSelectedModelIdx] = useState(0);
   const [customModelText, setCustomModelText] = useState('');
   const [isEditingModel, setIsEditingModel] = useState(false);
@@ -559,6 +559,8 @@ export const VoiceRecorder: React.FC<VoiceRecorderProps> = ({
                   onClick={() => {
                     setSelectedModelIdx(idx);
                     setIsEditingModel(false);
+                    setTranscript('');
+                    setInterimTranscript('');
                   }}
                   className={`model-tab-chip ${selectedModelIdx === idx ? 'active' : ''}`}
                 >
@@ -649,6 +651,12 @@ export const VoiceRecorder: React.FC<VoiceRecorderProps> = ({
                     ))}
               </div>
 
+              {activeModel?.pronunciation && (
+                <div className="model-pronunciation-guide">
+                  🗣️ <strong>Como falar (Pronúncia):</strong> <span>{activeModel.pronunciation}</span>
+                </div>
+              )}
+
               {activeModel?.pt && (
                 <div className="model-pt-translation">
                   🇧🇷 <em>{activeModel.pt}</em>
@@ -708,16 +716,34 @@ export const VoiceRecorder: React.FC<VoiceRecorderProps> = ({
                     </span>
                   </div>
 
-                  {evaluation.accuracy >= 70 && !isCompleted && onMarkCompleted && (
-                    <button
-                      type="button"
-                      onClick={onMarkCompleted}
-                      className="btn-mark-complete"
-                    >
-                      <CheckCircle2 size={14} />
-                      <span>Marcar Dia como Concluído!</span>
-                    </button>
-                  )}
+                  <div className="speech-score-actions">
+                    {evaluation.accuracy >= 70 && selectedModelIdx < models.length - 1 && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSelectedModelIdx((i) => i + 1);
+                          setIsEditingModel(false);
+                          setTranscript('');
+                          setInterimTranscript('');
+                        }}
+                        className="recorder-btn model-toggle"
+                      >
+                        <Sparkles size={13} />
+                        <span>Subir Nível: {models[selectedModelIdx + 1].label} →</span>
+                      </button>
+                    )}
+
+                    {evaluation.accuracy >= 70 && !isCompleted && onMarkCompleted && (
+                      <button
+                        type="button"
+                        onClick={onMarkCompleted}
+                        className="btn-mark-complete"
+                      >
+                        <CheckCircle2 size={14} />
+                        <span>Marcar Dia como Concluído!</span>
+                      </button>
+                    )}
+                  </div>
                 </div>
               )}
             </div>
