@@ -19,6 +19,7 @@ interface DashboardProps {
   checks: Record<string, boolean>;
   onSelectWeek: (weekNum: number) => void;
   onOpenFlashcards: () => void;
+  onOpenPractice?: () => void;
   onResetProgress: () => void;
 }
 
@@ -26,6 +27,7 @@ export const DashboardView: React.FC<DashboardProps> = ({
   checks,
   onSelectWeek,
   onOpenFlashcards,
+  onOpenPractice,
   onResetProgress
 }) => {
   const lang = useLang();
@@ -112,6 +114,17 @@ export const DashboardView: React.FC<DashboardProps> = ({
               <Layers size={18} />
               <span>Base A0 → A1 (Semana 01)</span>
             </button>
+            {onOpenPractice && (
+              <button
+                type="button"
+                onClick={onOpenPractice}
+                className="btn-secondary lg"
+                style={{ borderColor: 'var(--amber)', color: 'var(--amber)' }}
+              >
+                <Sparkles size={18} />
+                <span>📘 Prática A0 → A1 (Practice Book)</span>
+              </button>
+            )}
             <button
               type="button"
               onClick={onOpenFlashcards}
@@ -174,6 +187,55 @@ export const DashboardView: React.FC<DashboardProps> = ({
           </div>
         </div>
       </header>
+
+      {/* Featured Practice Book Card */}
+      {onOpenPractice && (
+        <section
+          className="section-card"
+          style={{
+            background: 'linear-gradient(135deg, var(--bg-surface) 0%, var(--primary-soft) 100%)',
+            border: '1px solid var(--primary-border)'
+          }}
+        >
+          <div
+            style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              gap: '16px',
+              flexWrap: 'wrap'
+            }}
+          >
+            <div style={{ maxWidth: '680px' }}>
+              <span className="pill-badge indigo" style={{ marginBottom: '8px' }}>
+                <Sparkles size={13} /> English for Everyone: Level 1 Beginner Practice Book
+              </span>
+              <h3 style={{ margin: '6px 0', fontSize: '1.25rem', color: 'var(--text-main)' }}>
+                Caderno Interativo de Atividades A0 → A1 (10 Unidades Práticas)
+              </h3>
+              <p
+                style={{
+                  margin: 0,
+                  fontSize: '0.9rem',
+                  color: 'var(--text-secondary)',
+                  lineHeight: 1.5
+                }}
+              >
+                Pratique ordenação de palavras, contrações (I am → I'm), preenchimento de lacunas com To Be, quadro interativo de construção de frases e interpretação de texto, com áudio nativo integrado!
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={onOpenPractice}
+              className="btn-primary lg"
+              style={{ whiteSpace: 'nowrap' }}
+            >
+              <span>Abrir Exercícios A0 → A1</span>
+              <ArrowRight size={16} />
+            </button>
+          </div>
+        </section>
+      )}
 
       {/* 10-Week Interactive Roadmap */}
       <section className="section-card">

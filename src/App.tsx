@@ -15,6 +15,7 @@ import { formatWeekNum } from './data/curriculum';
 import { DashboardView } from './components/DashboardView';
 import { WeekView } from './components/WeekView';
 import { FlashcardsView } from './components/FlashcardsView';
+import { PracticeBookView } from './components/PracticeBookView';
 import { StudyTimer } from './components/StudyTimer';
 import {
   LanguageProvider,
@@ -26,6 +27,7 @@ import {
 type ActiveRoute =
   | { type: 'dashboard' }
   | { type: 'flashcards' }
+  | { type: 'practice' }
   | { type: 'week'; weekNum: number };
 
 function detectInitialLang(): LangCode {
@@ -46,6 +48,9 @@ function parseRouteFromUrl(): ActiveRoute {
   const path = window.location.pathname.toLowerCase();
   if (path.includes('/flashcards')) {
     return { type: 'flashcards' };
+  }
+  if (path.includes('/practice') || path.includes('/pratica') || path.includes('/a0')) {
+    return { type: 'practice' };
   }
   return { type: 'dashboard' };
 }
@@ -185,6 +190,8 @@ export const App: React.FC = () => {
       window.history.pushState(null, '', basePath);
     } else if (nextRoute.type === 'flashcards') {
       window.history.pushState(null, '', `${basePath}/flashcards`);
+    } else if (nextRoute.type === 'practice') {
+      window.history.pushState(null, '', `${basePath}/practice`);
     } else if (nextRoute.type === 'week') {
       window.history.pushState(null, '', `${basePath}?semana=${nextRoute.weekNum}`);
     }
@@ -320,6 +327,22 @@ export const App: React.FC = () => {
             </button>
 
             <div className="nav-group-label">Módulo 1 • Fundação A0 → A1 (Do Zero)</div>
+            {langCode === 'en' && (
+              <button
+                type="button"
+                onClick={() => navigate({ type: 'practice' })}
+                className={`nav-item ${route.type === 'practice' ? 'active' : ''}`}
+                style={{
+                  background: route.type === 'practice' ? 'var(--primary)' : 'var(--amber-soft)',
+                  border: '1px solid var(--amber-border)',
+                  color: route.type === 'practice' ? '#ffffff' : 'var(--amber)',
+                  marginBottom: '8px'
+                }}
+              >
+                <Sparkles size={17} />
+                <span style={{ fontWeight: 700 }}>Prática A0 → A1 (Practice Book)</span>
+              </button>
+            )}
             <div className="weeks-nav-list">
               {a0Weeks.map((w) => {
                 const doneInWeek = w.challenges.filter((c) => checks[c.storageKey]).length;
@@ -393,17 +416,27 @@ export const App: React.FC = () => {
               checks={checks}
               onSelectWeek={(weekNum) => navigate({ type: 'week', weekNum })}
               onOpenFlashcards={() => navigate({ type: 'flashcards' })}
+              onOpenPractice={() => navigate({ type: 'practice' })}
               onResetProgress={handleResetProgress}
             />
           )}
 
           {route.type === 'flashcards' && <FlashcardsView />}
 
+          {route.type === 'practice' && (
+            <PracticeBookView
+              checks={checks}
+              onToggleCheck={handleToggleCheck}
+              onNavigateDashboard={() => navigate({ type: 'dashboard' })}
+            />
+          )}
+
           {route.type === 'week' && selectedWeekData && (
             <WeekView
               weekData={selectedWeekData}
               checks={checks}
               onToggleCheck={handleToggleCheck}
+              onOpenPractice={() => navigate({ type: 'practice' })}
               onNavigateWeek={(w) =>
                 w === null ? navigate({ type: 'dashboard' }) : navigate({ type: 'week', weekNum: w })
               }

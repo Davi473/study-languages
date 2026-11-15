@@ -9,6 +9,7 @@ import {
   MessageSquare,
   ChevronLeft,
   ChevronRight,
+  ArrowRight,
   Search,
   CheckCircle2,
   Lightbulb,
@@ -27,6 +28,7 @@ interface WeekViewProps {
   checks: Record<string, boolean>;
   onToggleCheck: (key: string, completed: boolean) => void;
   onNavigateWeek: (weekNum: number | null) => void;
+  onOpenPractice?: () => void;
 }
 
 type SectionTab = 'all' | 'chunks' | 'shadowing' | 'challenges' | 'roleplay';
@@ -35,7 +37,8 @@ export const WeekView: React.FC<WeekViewProps> = ({
   weekData,
   checks,
   onToggleCheck,
-  onNavigateWeek
+  onNavigateWeek,
+  onOpenPractice
 }) => {
   const lang = useLang();
   const [activeTab, setActiveTab] = useState<SectionTab>('all');
@@ -86,6 +89,44 @@ export const WeekView: React.FC<WeekViewProps> = ({
             <strong>Meta da Semana:</strong> {weekData.goal}
           </div>
         </div>
+
+        {weekData.module === 'A0-A1' && onOpenPractice && (
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: '12px',
+              padding: '12px 16px',
+              background: 'var(--amber-soft)',
+              border: '1px solid var(--amber-border)',
+              borderRadius: 'var(--radius-md)',
+              margin: '12px 0',
+              flexWrap: 'wrap'
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+              <BookOpen size={20} style={{ color: 'var(--amber)', flexShrink: 0 }} />
+              <div>
+                <strong style={{ color: 'var(--text-main)', fontSize: '0.95rem' }}>
+                  Exercícios Práticos do Caderno A0 → A1 Disponíveis!
+                </strong>
+                <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
+                  Treine ordenação de palavras, contrações e lacunas do método visual Practice Book.
+                </p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={onOpenPractice}
+              className="btn-primary"
+              style={{ fontSize: '0.85rem', padding: '6px 14px' }}
+            >
+              <span>Abrir Practice Book</span>
+              <ArrowRight size={14} />
+            </button>
+          </div>
+        )}
 
         {/* Navigation Tabs & Audio Speed */}
         <div className="week-tabs-bar">
