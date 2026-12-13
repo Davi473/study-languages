@@ -19,11 +19,9 @@ COPY --from=builder /app/deutsch-flashcards-deluxe-a1-b1.txt ./
 COPY --from=builder /app/deutsch-flashcards-deluxe-a0-b1.txt ./
 COPY --from=builder /app/progress.json ./
 COPY --from=builder /app/dist ./dist
-COPY --from=builder /app/ssl ./ssl
 
-ENV PORT=443
-ENV HTTP_PORT=80
+ENV PORT=80
 
-EXPOSE 80 443
+EXPOSE 80
 
 CMD ["node", "server.js"]

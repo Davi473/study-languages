@@ -1,5 +1,4 @@
 import http from 'http';
-import https from 'https';
 import fs from 'fs';
 import path from 'path';
 import os from 'os';
@@ -10,18 +9,10 @@ const __dirname = path.dirname(__filename);
 
 const ROOT_DIR = __dirname;
 const DIST_DIR = path.join(ROOT_DIR, 'dist');
-const SSL_DIR = path.join(ROOT_DIR, 'ssl');
-const SSL_KEY_FILE = process.env.SSL_KEY_FILE || path.join(SSL_DIR, 'key.pem');
-const SSL_CERT_FILE = process.env.SSL_CERT_FILE || path.join(SSL_DIR, 'cert.pem');
 const PROGRESS_FILE = path.join(ROOT_DIR, 'progress.json');
 const CSV_FILE = path.join(ROOT_DIR, 'anki-chunks-a1-b1.csv');
 
-const DISABLE_SSL = process.env.DISABLE_SSL === 'true' || process.env.USE_SSL === 'false';
-const HAS_SSL = fs.existsSync(SSL_KEY_FILE) && fs.existsSync(SSL_CERT_FILE);
-const USE_SSL = !DISABLE_SSL && HAS_SSL;
-
-const PORT = Number(process.env.PORT) || (USE_SSL ? 443 : 3030);
-const HTTP_PORT = process.env.HTTP_PORT !== undefined ? Number(process.env.HTTP_PORT) : (USE_SSL ? 80 : 0);
+const PORT = Number(process.env.PORT) || 3030;
 const HOST = '0.0.0.0';
 
 const WEEKS = [
@@ -227,7 +218,7 @@ function handleRequest(req, res) {
     return res.end();
   }
 
-  const proto = req.headers['x-forwarded-proto'] || (req.socket.encrypted ? 'https' : 'http');
+  const proto = req.headers['x-forwarded-proto'] || 'http';
   const parsedUrl = new URL(req.url || '/', `${proto}://${req.headers.host || 'localhost'}`);
   const pathname = parsedUrl.pathname;
 
@@ -239,10 +230,10 @@ function handleRequest(req, res) {
     const ips = getLocalIPs();
     return sendJSON(res, 200, {
       status: 'online',
-      protocol: proto,
+      protocol: 'http',
       port: PORT,
-      localUrl: `https://localhost:${PORT}`,
-      networkUrls: ips.map((ip) => `https://${ip}:${PORT}`),
+      localUrl: `http://localhost:${PORT}`,
+      networkUrls: ips.map((ip) => `http://${ip}:${PORT}`),
       progressSummary: {
         completedDays: completedCount,
         totalDays,
@@ -315,17 +306,6 @@ function handleRequest(req, res) {
   }
 
   // --- FLASHCARDS DELUXE DOWNLOADS ---
-  if (pathname === '/rootCA.crt' && req.method === 'GET') {
-    const caFile = path.join(SSL_DIR, 'rootCA.crt');
-    if (fs.existsSync(caFile)) {
-      res.writeHead(200, {
-        'Content-Type': 'application/x-x509-ca-cert',
-        'Content-Disposition': 'attachment; filename="ServidorLocal-RootCA.crt"'
-      });
-      return fs.createReadStream(caFile).pipe(res);
-    }
-  }
-
   if (pathname === '/flashcards-deluxe-a1-b1.txt' && req.method === 'GET') {
     const txtContent = generateFlashcardsDeluxeTxt();
     res.writeHead(200, {
@@ -397,43 +377,14 @@ function handleRequest(req, res) {
   });
 }
 
-if (USE_SSL) {
-  const sslOptions = {
-    key: fs.readFileSync(SSL_KEY_FILE),
-    cert: fs.readFileSync(SSL_CERT_FILE)
-  };
-
-  const httpsServer = https.createServer(sslOptions, handleRequest);
-  httpsServer.listen(PORT, HOST, () => {
-    const ips = getLocalIPs();
-    console.log('=====================================================');
-    console.log('🔒 English Mastery A1 -> B1 (HTTPS Mode) Online!');
-    console.log(`💻 Acesso HTTPS local:  https://localhost:${PORT}`);
-    ips.forEach((ip) => {
-      console.log(`📱 Acesso HTTPS Rede:   https://${ip}:${PORT}`);
-    });
-    console.log('=====================================================');
+const httpServer = http.createServer(handleRequest);
+httpServer.listen(PORT, HOST, () => {
+  const ips = getLocalIPs();
+  console.log('=====================================================');
+  console.log('🚀 English Mastery A1 -> B1 (HTTP Mode) Online!');
+  console.log(`💻 Acesso local:        http://localhost:${PORT}`);
+  ips.forEach((ip) => {
+    console.log(`📱 Acesso na Rede:      http://${ip}:${PORT}`);
   });
-
-  if (HTTP_PORT && HTTP_PORT !== PORT) {
-    const httpServer = http.createServer(handleRequest);
-    httpServer.on('error', (err) => {
-      console.warn(`⚠️ Porta HTTP (${HTTP_PORT}) não iniciada: ${err.message}`);
-    });
-    httpServer.listen(HTTP_PORT, HOST, () => {
-      console.log(`🌐 Servidor HTTP auxiliar escutando na porta ${HTTP_PORT}`);
-    });
-  }
-} else {
-  const httpServer = http.createServer(handleRequest);
-  httpServer.listen(PORT, HOST, () => {
-    const ips = getLocalIPs();
-    console.log('=====================================================');
-    console.log('🚀 English Mastery A1 -> B1 (HTTP Fallback) Online!');
-    console.log(`💻 Acesso local:        http://localhost:${PORT}`);
-    ips.forEach((ip) => {
-      console.log(`📱 Acesso na Rede:      http://${ip}:${PORT}`);
-    });
-    console.log('=====================================================');
-  });
-}
+  console.log('=====================================================');
+});

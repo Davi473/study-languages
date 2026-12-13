@@ -15,13 +15,11 @@ export default defineConfig({
       '/api': {
         target: backendTarget,
         changeOrigin: true,
-        secure: false,
       },
       // Proxy de downloads e rotas de arquivos gerados pelo backend
-      '^/(flashcards-deluxe|deutsch-flashcards|anki-chunks|rootCA).*': {
+      '^/(flashcards-deluxe|deutsch-flashcards|anki-chunks).*': {
         target: backendTarget,
         changeOrigin: true,
-        secure: false,
       },
     },
   },

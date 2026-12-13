@@ -816,7 +816,7 @@ const SentenceBuilderExercise: React.FC<SentenceBuilderExerciseProps> = ({
       {/* Columns Grid */}
       <div
         className="builder-columns-grid"
-        style={{ gridTemplateColumns: `repeat(${activity.columns.length}, minmax(130px, 1fr))` }}
+        style={{ '--builder-cols': activity.columns.length } as React.CSSProperties}
       >
         {activity.columns.map((col, colIdx) => (
           <div key={colIdx} className="builder-column">

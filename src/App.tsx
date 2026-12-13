@@ -77,6 +77,21 @@ export const App: React.FC = () => {
     localStorage.setItem('study_platform_theme', theme);
   }, [theme]);
 
+  // Lock body scroll and handle Escape when mobile drawer is open
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [mobileMenuOpen]);
+
   // Handle browser Back / Forward (popstate)
   useEffect(() => {
     const handlePopState = () => {
@@ -241,11 +256,22 @@ export const App: React.FC = () => {
               type="button"
               className="mobile-menu-btn"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              aria-label={mobileMenuOpen ? 'Fechar menu' : 'Abrir menu'}
+              aria-expanded={mobileMenuOpen}
             >
               {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
             </button>
           </div>
         </header>
+
+        {/* Mobile / Tablet Drawer Backdrop */}
+        {mobileMenuOpen && (
+          <div
+            className="sidebar-backdrop"
+            onClick={() => setMobileMenuOpen(false)}
+            aria-hidden="true"
+          />
+        )}
 
         {/* Sidebar Navigation */}
         <aside className={`sidebar ${mobileMenuOpen ? 'open' : ''}`}>
@@ -261,14 +287,24 @@ export const App: React.FC = () => {
                 <div className="brand-sub">Plano Intensivo A0 → B1</div>
               </div>
             </div>
-            <button
-              type="button"
-              className="theme-toggle-btn"
-              onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
-              title={theme === 'light' ? 'Ativar Modo Escuro Suave' : 'Ativar Modo Claro Amigável'}
-            >
-              {theme === 'light' ? <Moon size={16} /> : <Sun size={16} />}
-            </button>
+            <div className="sidebar-top-actions">
+              <button
+                type="button"
+                className="theme-toggle-btn"
+                onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
+                title={theme === 'light' ? 'Ativar Modo Escuro Suave' : 'Ativar Modo Claro Amigável'}
+              >
+                {theme === 'light' ? <Moon size={16} /> : <Sun size={16} />}
+              </button>
+              <button
+                type="button"
+                className="sidebar-close-btn"
+                onClick={() => setMobileMenuOpen(false)}
+                aria-label="Fechar menu"
+              >
+                <X size={18} />
+              </button>
+            </div>
           </div>
 
           {/* Language Switcher */}

@@ -227,8 +227,7 @@ export const DashboardView: React.FC<DashboardProps> = ({
             <button
               type="button"
               onClick={onOpenPractice}
-              className="btn-primary lg"
-              style={{ whiteSpace: 'nowrap' }}
+              className="btn-primary lg practice-banner-cta"
             >
               <span>Abrir Exercícios A0 → A1</span>
               <ArrowRight size={16} />
